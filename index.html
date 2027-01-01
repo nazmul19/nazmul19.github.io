@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
 <style>
 :root{--sun:#ffcf3f;--ink:#201a3d;--soft:#575170;--line:#dedbe8;--head:"Bricolage Grotesque",system-ui,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
@@ -97,7 +98,8 @@ footer :focus-visible{outline-color:var(--sun)}
       <label for="msg">What's on your mind?</label>
       <textarea id="msg" placeholder="Say it the way you'd tell a friend."></textarea>
       <div class="send">
-        <a class="btn main" id="wa" href="https://wa.me/918983853429" target="_blank" rel="noopener">Send on WhatsApp</a>
+        <a class="btn main" href="https://calendly.com/growstack-tech/30min" target="_blank" rel="noopener" data-calendly>Schedule Meeting 1:1</a>
+        <a class="btn" id="wa" href="https://wa.me/918983853429" target="_blank" rel="noopener">Send on WhatsApp</a>
         <a class="btn" id="mail" href="mailto:growstack.tech@gmail.com">Send by email</a>
       </div>
     </div>
@@ -176,8 +178,9 @@ footer :focus-visible{outline-color:var(--sun)}
 <footer>
   <div class="wrap">
     <h2>Yours can be completely different</h2>
-    <p>Big, small or still a bit vague, I'd like to hear it. Call, message or email, whichever is easiest for you.</p>
+    <p>Big, small or still a bit vague, I'd like to hear it. Book a 1:1, call, message or email, whichever is easiest for you.</p>
     <div class="direct">
+      <a href="https://calendly.com/growstack-tech/30min" target="_blank" rel="noopener" data-calendly>Schedule Meeting 1:1</a>
       <a href="tel:+918983853429">+91 8983853429</a>
       <a href="https://wa.me/918983853429" target="_blank" rel="noopener">WhatsApp</a>
       <a href="mailto:growstack.tech@gmail.com">growstack.tech@gmail.com</a>
@@ -185,9 +188,11 @@ footer :focus-visible{outline-color:var(--sun)}
   </div>
 </footer>
 
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 <script>
 // Puts whatever is typed into the WhatsApp and email links. Nothing is stored.
 const msg = document.getElementById("msg"), starts = document.getElementById("starts");
+const calUrl = "https://calendly.com/growstack-tech/30min?primary_color=201a3d&text_color=201a3d&background_color=ffffff";
 const sync = () => {
   const t = encodeURIComponent(msg.value.trim().replace(/\r?\n/g, "\r\n"));
   document.getElementById("wa").href = "https://wa.me/918983853429" + (t && "?text=" + t.replace(/%0D/g, ""));
@@ -197,6 +202,14 @@ msg.addEventListener("input", sync);
 starts.hidden = false;
 let starter = "";
 document.addEventListener("click", (e) => {
+  const c = e.target.closest("[data-calendly]");
+  if (c) {
+    if (window.Calendly && typeof window.Calendly.initPopupWidget === "function") {
+      e.preventDefault();
+      window.Calendly.initPopupWidget({ url: calUrl });
+    }
+    return;
+  }
   const b = e.target.closest("[data-text]");
   if (!b) return;
   // Swap the opening line but keep anything the visitor has already written
