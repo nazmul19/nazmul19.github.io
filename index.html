@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrowStack | Got a problem? Tell me about it.</title>
+<meta name="description" content="A problem, an idea, an AI question or something you want to try out. Or help getting AI-ready in your daily work. Message me and let's talk it through.">
+<meta name="theme-color" content="#ffcf3f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 5C16 5 4 15.500 4 29c0 8 4 14.500 10.500 18.500L12 60l14-7.400c2 .3 4 .4 6 .4 16 0 28-10.500 28-24S48 5 32 5z' fill='%23201a3d'/%3E%3Cpath d='M20 30c3 7 7 10 12 10s9-3 12-10' fill='none' stroke='%23ffcf3f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
+<style>
+:root{--sun:#ffcf3f;--ink:#201a3d;--soft:#575170;--line:#dedbe8;--head:"Bricolage Grotesque",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:400 1.125rem/1.6 Figtree,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+h1,h2,h3{font-family:var(--head);font-weight:700;text-wrap:balance}
+h1{font-size:clamp(2.7rem,8vw,5rem);line-height:1;letter-spacing:-.035em}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.1;letter-spacing:-.025em}
+h3{font-size:1.25rem;line-height:1.3}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{width:min(100% - 2.5rem,60rem);margin-inline:auto}
+
+.hello{background:var(--sun);padding-bottom:clamp(3rem,7vw,5rem)}
+.brand{display:inline-flex;align-items:center;gap:.6rem;padding-block:1.4rem;font:700 1.25rem var(--head)}
+.hello h1{margin-top:clamp(1.5rem,5vw,3.5rem)}
+.lede{font-size:clamp(1.15rem,2.2vw,1.35rem);line-height:1.5;max-width:40ch;margin-top:1.25rem}
+
+/* The message box is a speech bubble */
+.say{position:relative;background:#fff;border-radius:1.5rem;padding:1.25rem;margin-top:2.25rem;max-width:44rem}
+.say::after{content:"";position:absolute;left:2.5rem;top:100%;border:solid transparent;border-width:0 1.75rem 1.5rem 0;border-right-color:#fff}
+.say label{display:block;font-weight:600;padding:0 .5rem}
+textarea{display:block;width:100%;min-height:7rem;margin-top:.5rem;padding:.5rem;border:0;border-radius:.75rem;resize:vertical;font:inherit;color:inherit;background:none}
+textarea::placeholder{color:#6d6786;opacity:1}
+.send{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.75rem}
+.btn{display:inline-block;padding:.8rem 1.35rem;border:2px solid var(--ink);border-radius:2rem;font-weight:600;line-height:1.3;text-decoration:none}
+.main{background:var(--ink);color:#fff}
+.btn:hover{background:var(--sun);color:var(--ink)}
+.starts{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:2.75rem}
+.starts span{width:100%;font-weight:600}
+.starts button{font:inherit;font-size:1rem;color:inherit;background:none;border:1.5px solid var(--ink);border-radius:2rem;padding:.5rem 1rem;cursor:pointer;text-align:left}
+.starts button:hover{background:#fff}
+
+section{padding-top:clamp(3.5rem,8vw,5.5rem)}
+.next{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:1.75rem}
+.next p{color:var(--soft)}
+.ready{background:#eeebfa;border-radius:1.5rem;padding:clamp(1.5rem,5vw,3rem)}
+.ready p{max-width:54ch;margin-top:1rem}
+.ready ul{columns:2;max-width:36rem;margin:1.25rem 0 1.75rem;padding-left:1.2rem}
+.ready li::marker{color:#6a55c9}
+.ready .btn{font-family:inherit;font-size:1em;cursor:pointer}
+.sub{color:var(--soft);max-width:56ch;margin-top:.75rem}
+.pains{list-style:none;margin-top:1.5rem}
+.pains button{display:grid;grid-template-columns:1fr 1.15fr 1.5rem;gap:.25rem 2rem;width:100%;padding:1.1rem .75rem;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pains button::after{content:"→";font-weight:600;grid-column:3;grid-row:1}
+.pains button:hover{background:#fff4cf}
+.pains b{font:700 1.2rem/1.3 var(--head)}
+.pains span{color:var(--soft)}
+details .pains{margin-top:0}
+summary{padding:1.1rem .75rem;border-block:1px solid var(--line);font-weight:600;cursor:pointer}
+details[open] summary{border-bottom:0}
+.built{margin-top:1.25rem;padding-left:1.2rem}
+.built li{padding-block:.3rem}
+.built li::marker{color:#6a55c9}
+
+footer{margin-top:clamp(3.5rem,8vw,5.5rem);background:var(--ink);color:#fff;padding-block:clamp(3rem,7vw,4.500rem)}
+footer p{margin-top:.75rem;max-width:46ch}
+footer .direct{display:flex;flex-wrap:wrap;gap:.75rem 2rem;margin-top:1.5rem;font-weight:600;overflow-wrap:anywhere}
+footer a:hover{color:var(--sun)}
+footer :focus-visible{outline-color:var(--sun)}
+
+@media (max-width:700px){
+  .next{grid-template-columns:1fr}
+  .pains button{grid-template-columns:1fr 1.5rem;column-gap:1rem;padding-inline:0}
+  .pains button::after{grid-column:2}
+  .pains span{grid-column:1}
+  summary{padding-inline:0}
+  .next{gap:1.25rem}
+  .ready ul{columns:1}
+  .send .btn{flex:1 1 100%;text-align:center}
+}
+</style>
+</head>
+<body>
+<header class="hello">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true"><path d="M32 5C16 5 4 15.500 4 29c0 8 4 14.500 10.500 18.500L12 60l14-7.400c2 .3 4 .4 6 .4 16 0 28-10.500 28-24S48 5 32 5z" fill="#201a3d"/><path d="M20 30c3 7 7 10 12 10s9-3 12-10" fill="none" stroke="#ffcf3f" stroke-width="5" stroke-linecap="round"/></svg>
+      GrowStack
+    </div>
+    <h1>Got a problem?<br>Tell me about it.</h1>
+    <p class="lede">Or an idea, an AI question, or something you just want to try out. It can be half-formed. I enjoy listening, and we can work it out together.</p>
+
+    <div class="say">
+      <label for="msg">What's on your mind?</label>
+      <textarea id="msg" placeholder="Say it the way you'd tell a friend."></textarea>
+      <div class="send">
+        <a class="btn main" href="https://calendly.com/growstack-tech/30min" target="_blank" rel="noopener" data-calendly>Schedule Meeting 1:1</a>
+        <a class="btn" id="wa" href="https://wa.me/918983853429" target="_blank" rel="noopener">Send on WhatsApp</a>
+        <a class="btn" id="mail" href="mailto:growstack.tech@gmail.com">Send by email</a>
+      </div>
+    </div>
+
+    <div class="starts" id="starts" hidden>
+      <span>Not sure how to start? Pick one:</span>
+      <button type="button" data-text="Hi! There's a task that takes us too long by hand: ">Something takes too long</button>
+      <button type="button" data-text="Hi! I have an idea I'd like to talk through: ">I have an idea</button>
+      <button type="button" data-text="Hi! I'm wondering whether AI could help with ">Could AI help here?</button>
+      <button type="button" data-text="Hi! I'd like to get comfortable using AI in my daily work. Most of my day goes into ">Get me AI-ready</button>
+      <button type="button" data-text="Hi! I'd like to try a small proof of concept for ">I want to try a POC</button>
+      <button type="button" data-text="Hi! I'm just exploring for now, but I'd like to chat about ">Just exploring</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Then we just talk</h2>
+    <ol class="next">
+      <li><h3>You explain, I listen</h3><p>Plain words are perfect. You don't need a document or any technical knowledge.</p></li>
+      <li><h3>We think it through</h3><p>I'll ask questions and tell you honestly what could work, even if the answer is a tool you can already buy.</p></li>
+      <li><h3>We try something small</h3><p>If it makes sense to both of us, we start with a small version and see if it helps.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="ready">
+      <h2>Get AI-ready in your daily work</h2>
+      <p>You don't need a big project to start. Show me what your normal day looks like, and I'll help you find where AI can take some of the load and get you comfortable using it yourself.</p>
+      <ul>
+        <li>Emails and documents</li>
+        <li>Meeting notes and follow-ups</li>
+        <li>Reports and spreadsheets</li>
+        <li>Finding information</li>
+        <li>Repetitive tasks</li>
+      </ul>
+      <button class="btn main" type="button" data-text="Hi! I'd like to get comfortable using AI in my daily work. Most of my day goes into ">Tell me about your day</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Does any of this sound familiar?</h2>
+    <p class="sub">These are problems AI and a few good tools can help with, while a person keeps the final say. Pick one to start a message.</p>
+    <ul class="pains">
+      <li><button type="button" data-text="Hi! This one sounds familiar: typing in data from invoices and forms. In our case, "><b>Typing in data from invoices and forms</b><span>AI reads the documents and fills in the fields. Anything it isn't sure about goes to a person.</span></button></li>
+      <li><button type="button" data-text="Hi! This one sounds familiar: meeting actions that get forgotten. In our case, "><b>Meeting actions that get forgotten</b><span>Action items are picked out, given an owner and drafted as updates for you to approve.</span></button></li>
+      <li><button type="button" data-text="Hi! This one sounds familiar: answering the same support questions. In our case, "><b>Answering the same support questions</b><span>Routine questions and status checks get handled, and the tricky ones go straight to your team.</span></button></li>
+      <li><button type="button" data-text="Hi! This one sounds familiar: know-how stuck in a few people's heads. In our case, "><b>Know-how stuck in a few people's heads</b><span>Everyday walkthroughs become living guides that new joiners can simply ask.</span></button></li>
+      <li><button type="button" data-text="Hi! This one sounds familiar: waiting on someone to pull a report. In our case, "><b>Waiting on someone to pull a report</b><span>Ask in plain language and get a checked answer with a chart.</span></button></li>
+    </ul>
+    <details>
+      <summary>Show five more</summary>
+      <ul class="pains">
+        <li><button type="button" data-text="Hi! This one sounds familiar: RFPs and security questionnaires that eat up days. In our case, "><b>RFPs and security questionnaires that eat up days</b><span>Answers are drafted from your approved documents, with the source shown for each one.</span></button></li>
+        <li><button type="button" data-text="Hi! This one sounds familiar: reading contracts line by line. In our case, "><b>Reading contracts line by line</b><span>Unusual clauses are flagged against your own rules, with the riskiest first.</span></button></li>
+        <li><button type="button" data-text="Hi! This one sounds familiar: outreach that goes to the wrong people. In our case, "><b>Outreach that goes to the wrong people</b><span>Each lead is researched and checked for fit before anyone writes to them.</span></button></li>
+        <li><button type="button" data-text="Hi! This one sounds familiar: research and memos on a tight deadline. In our case, "><b>Research and memos on a tight deadline</b><span>Filings, notes and transcripts are turned into a first draft that you can check and challenge.</span></button></li>
+        <li><button type="button" data-text="Hi! This one sounds familiar: old code nobody wants to touch. In our case, "><b>Old code nobody wants to touch</b><span>AI helps explain it, write the missing tests and suggest safe changes for your engineers to review.</span></button></li>
+      </ul>
+    </details>
+  </section>
+
+  <section>
+    <h2>A few things I've built</h2>
+    <ul class="built">
+      <li>An AI companion that brings CRMs, calendars and meeting notes together</li>
+      <li>An AI assistant that reads RFPs and helps draft the response</li>
+      <li>A tool that finds and lists IT equipment across the network</li>
+      <li>A mobile and web app for monitoring sites and reporting incidents</li>
+      <li>A portal for GST calculations, tracking and reports</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Yours can be completely different</h2>
+    <p>Big, small or still a bit vague, I'd like to hear it. Book a 1:1, call, message or email, whichever is easiest for you.</p>
+    <div class="direct">
+      <a href="https://calendly.com/growstack-tech/30min" target="_blank" rel="noopener" data-calendly>Schedule Meeting 1:1</a>
+      <a href="tel:+918983853429">+91 8983853429</a>
+      <a href="https://wa.me/918983853429" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:growstack.tech@gmail.com">growstack.tech@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<script>
+// Puts whatever is typed into the WhatsApp and email links. Nothing is stored.
+const msg = document.getElementById("msg"), starts = document.getElementById("starts");
+const calUrl = "https://calendly.com/growstack-tech/30min?primary_color=201a3d&text_color=201a3d&background_color=ffffff";
+const sync = () => {
+  const t = encodeURIComponent(msg.value.trim().replace(/\r?\n/g, "\r\n"));
+  document.getElementById("wa").href = "https://wa.me/918983853429" + (t && "?text=" + t.replace(/%0D/g, ""));
+  document.getElementById("mail").href = "mailto:growstack.tech@gmail.com?subject=" + encodeURIComponent("Something I'd like to talk through") + (t && "&body=" + t);
+};
+msg.addEventListener("input", sync);
+starts.hidden = false;
+let starter = "";
+document.addEventListener("click", (e) => {
+  const c = e.target.closest("[data-calendly]");
+  if (c) {
+    if (window.Calendly && typeof window.Calendly.initPopupWidget === "function") {
+      e.preventDefault();
+      window.Calendly.initPopupWidget({ url: calUrl });
+    }
+    return;
+  }
+  const b = e.target.closest("[data-text]");
+  if (!b) return;
+  // Swap the opening line but keep anything the visitor has already written
+  const own = msg.value.startsWith(starter) ? msg.value.slice(starter.length) : msg.value;
+  starter = b.dataset.text;
+  msg.value = starter + own;
+  sync();
+  msg.focus();
+  msg.setSelectionRange(msg.value.length, msg.value.length);
+});
+sync();
+</script>
+</body>
+</html>
